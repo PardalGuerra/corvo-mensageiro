@@ -7,7 +7,7 @@
   <meta name="description" content="{{ chamada or site.descricao }}">
   <link rel="icon" href="/img/icone.png" type="image/png">
   <link rel="preload" href="/fonts/unifrakturmaguntia-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/corvo.css">
+  <link rel="stylesheet" href="/css/corvo.css?v={{ versao }}">
   <script>
     // a abertura animada só roda na primeira página que a pessoa abre
     try {
@@ -16,7 +16,7 @@
       document.documentElement.className = "js visto";
     }
   </script>
-  <script src="/js/corvo.js" defer></script>
+  <script src="/js/corvo.js?v={{ versao }}" defer></script>
 </head>
 <body>
   <div class="nevoa" aria-hidden="true"><span></span><span></span></div>

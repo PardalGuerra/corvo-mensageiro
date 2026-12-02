@@ -13,7 +13,7 @@ layout: base.njk
     <ul>
       {% for f in daSemana %}
         <li>
-          {% if f.data.retrato %}<img class="miniatura" src="{{ f.data.retrato }}" alt="">{% endif %}
+          {% if f.data.retrato %}<img class="miniatura" src="{{ f.data.retrato }}" alt="" width="38" height="49">{% endif %}
           <a href="/figuras/#{{ f.fileSlug }}"><strong>{{ f.data.nome }}</strong></a>
           <span>{{ f.data.cargo }}</span>
         </li>

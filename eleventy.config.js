@@ -4,6 +4,9 @@ export default function (config) {
   // no GitHub Pages o site fica em /corvo-mensageiro/; isto corrige os links do HTML
   config.addPlugin(HtmlBasePlugin);
 
+  // muda a cada build, para o navegador não ficar com css/js velho
+  config.addGlobalData("versao", Date.now().toString(36));
+
   config.addPassthroughCopy({ "src/css": "css", "src/img": "img", "src/js": "js" });
 
   // só os pesos de fonte que a gente usa
