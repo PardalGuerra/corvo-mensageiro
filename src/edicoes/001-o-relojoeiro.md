@@ -9,7 +9,6 @@ conto: Nossa pequena suposição
 ilustracao: /img/edicoes/001.jpg
 legenda: Uma oficina de relojoeiros como a da Rua dos Sinos.
 credito: Gravura de Philips Galle, c. 1580 (British Museum).
-rascunho: true
 ---
 
 Nesta quarta-feira, terceira semana do Mês da Névoa, o mestre relojoeiro Anselmo Quintal foi encontrado morto em sua oficina na Rua dos Sinos, em Ferrovelho, com a porta trancada por dentro e todos os quarenta e dois relógios da oficina parados às três horas. A Guarda Civil chamou de morte natural antes do meio-dia, mas o vizinho que ajudou a arrombar a porta jura ter visto um desenho de fuligem no vidro do relógio de parede, um círculo cortado por três riscos, e desde então na Rua dos Sinos ninguém fala em outra coisa que não seja o Antinatural. Anselmo consertava havia trinta anos os relógios do palácio, inclusive o relógio de música da princesa Lizandra, que voltou para a oficina dele três vezes só neste inverno. Seguem o relatório da Guarda e o que disse o aprendiz do mestre.
