@@ -1,0 +1,23 @@
+---
+layout: base.njk
+---
+{% set ed = collections.edicoes | last %}
+{% set texto = ed.content %}
+{% set daSemana = collections.figuras | daEdicao(ed.data.numero) %}
+
+<div class="semana">
+  {% include "edicao-corpo.njk" %}
+
+  <aside class="lateral">
+    <h2>Citados nesta edição</h2>
+    <ul>
+      {% for f in daSemana %}
+        <li>
+          <a href="/figuras/#{{ f.fileSlug }}"><strong>{{ f.data.nome }}</strong></a>
+          <span>{{ f.data.cargo }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <a class="mais" href="/edicoes/">Edições anteriores</a>
+  </aside>
+</div>

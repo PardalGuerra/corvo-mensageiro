@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if titulo %}{{ titulo }} | {% endif %}{{ site.nome }}</title>
+  <meta name="description" content="{{ chamada or site.descricao }}">
+  <link rel="icon" href="/img/icone.png" type="image/png">
+  <link rel="preload" href="/fonts/unifrakturmaguntia-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/corvo.css">
+  <script>
+    // a abertura animada só roda na primeira página que a pessoa abre
+    try {
+      document.documentElement.className = "js" + (sessionStorage.getItem("corvo-aberto") ? " visto" : "");
+    } catch (e) {
+      document.documentElement.className = "js visto";
+    }
+  </script>
+  <script src="/js/corvo.js" defer></script>
+</head>
+<body>
+  <div class="nevoa" aria-hidden="true"><span></span><span></span></div>
+  <canvas class="cinzas" aria-hidden="true"></canvas>
+
+  {% set ultima = collections.edicoes | last %}
+  <header class="cabeca">
+    <span class="fio"></span>
+    <div class="topo">
+      <p class="orelha orelha-esq">{{ site.cidade }}<br><small>Reino de Zalia</small></p>
+      <a class="nome-jornal" href="/" aria-label="{{ site.nome }}, página inicial">
+        <img class="emblema" src="/img/corvo.webp" alt="" width="128" height="124">
+        <span class="palavra">O Corvo</span>
+        <span class="palavra">Mensageiro</span>
+      </a>
+      <p class="orelha orelha-dir">Nº {{ ultima.data.numero }}<br><small>{{ site.preco }}</small></p>
+    </div>
+    <p class="divisa">Folha semanal de {{ site.cidade }} e de todo o Reino de Zalia</p>
+    <nav class="menu">
+      <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Esta semana</a>
+      <a href="/edicoes/"{% if "/edicoes/" in page.url %} aria-current="page"{% endif %}>Edições</a>
+      <a href="/figuras/"{% if page.url == "/figuras/" %} aria-current="page"{% endif %}>Figuras</a>
+    </nav>
+  </header>
+
+  <main>
+    {{ content | safe }}
+  </main>
+
+  <footer class="rodape">
+    <p>{{ site.nome }} &middot; {{ site.cidade }} &middot; ano 214 da Carta</p>
+    <p><a href="/edicoes/">Todas as edições</a></p>
+    <p class="creditos">Gravura do corvo: Samuel Jessurun de Mesquita, c. 1910 (Rijksmuseum). As ilustrações das edições são gravuras antigas em domínio público.</p>
+  </footer>
+</body>
+</html>

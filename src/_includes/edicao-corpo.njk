@@ -1,0 +1,36 @@
+{# usado no index e no layout da edição #}
+<article class="edicao">
+  <p class="dados">
+    <span>Nº {{ ed.data.numero }}</span>
+    <span>{{ ed.data.data }}</span>
+    <span>por {{ ed.data.escritor }}</span>
+  </p>
+
+  {% if ed.data.rascunho %}<p class="carimbo">Rascunho</p>{% endif %}
+
+  <header class="manchete">
+    <p class="chapeu">O Caso</p>
+    <h1>{{ ed.data.titulo }}</h1>
+    <p class="linha-fina">{{ ed.data.chamada }}</p>
+  </header>
+
+  {% if ed.data.ilustracao %}
+    <figure class="ilustracao">
+      <div><img src="{{ ed.data.ilustracao }}" alt="{{ ed.data.legenda }}"></div>
+      <figcaption>{{ ed.data.legenda }}{% if ed.data.credito %} <span>{{ ed.data.credito }}</span>{% endif %}</figcaption>
+    </figure>
+  {% endif %}
+
+  <div class="caso">
+    {{ texto | caso | safe }}
+  </div>
+
+  <section class="conto">
+    <p class="chapeu">O Conto</p>
+    <h2>{{ ed.data.conto or "Sem título" }}</h2>
+    <p class="assinatura">{{ ed.data.escritor }} &middot; eleita por {{ ed.data.votos }}</p>
+    <div class="conto-texto">
+      {{ texto | conto | safe }}
+    </div>
+  </section>
+</article>

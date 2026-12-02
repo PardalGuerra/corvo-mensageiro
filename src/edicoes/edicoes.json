@@ -1,0 +1,4 @@
+{
+  "layout": "edicao.njk",
+  "permalink": "/edicoes/{{ numero }}/"
+}

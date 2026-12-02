@@ -1,0 +1,13 @@
+---
+layout: base.njk
+---
+{% set ed = collections.edicoes | porUrl(page.url) %}
+{% set texto = content %}
+{% include "edicao-corpo.njk" %}
+
+{% set anterior = collections.edicoes | getPreviousCollectionItem %}
+{% set proxima = collections.edicoes | getNextCollectionItem %}
+<nav class="vizinhas">
+  {% if anterior %}<a href="{{ anterior.url }}">&larr; Nº {{ anterior.data.numero }}: {{ anterior.data.titulo }}</a>{% endif %}
+  {% if proxima %}<a class="dir" href="{{ proxima.url }}">Nº {{ proxima.data.numero }}: {{ proxima.data.titulo }} &rarr;</a>{% endif %}
+</nav>

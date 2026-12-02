@@ -1,0 +1,38 @@
+---
+layout: base.njk
+titulo: Figuras
+---
+{% set ultima = collections.edicoes | last %}
+{% set daSemana = collections.figuras | daEdicao(ultima.data.numero) %}
+
+{% macro ficha(f) %}
+  <article class="ficha" id="{{ f.fileSlug }}">
+    <div class="retrato" aria-hidden="true">{{ f.data.nome | iniciais }}</div>
+    <div>
+      <h3>{{ f.data.nome }}</h3>
+      <p class="cargo">{{ f.data.cargo }}</p>
+      {{ f.content | safe }}
+      {% if f.data.edicoes %}
+        <p class="citada">Aparece em:
+          {% for n in f.data.edicoes %}<a href="/edicoes/{{ n }}/">Nº {{ n }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+        </p>
+      {% endif %}
+    </div>
+  </article>
+{% endmacro %}
+
+<section class="pagina">
+  <h1>Figuras</h1>
+
+  <h2 class="secao">Nesta semana <small>Nº {{ ultima.data.numero }}</small></h2>
+  <div class="fichas">
+    {% for f in daSemana %}{{ ficha(f) }}{% endfor %}
+  </div>
+
+  <h2 class="secao">De sempre</h2>
+  <div class="fichas">
+    {% for f in collections.figuras %}
+      {% if f.data.sempre and not (ultima.data.numero in (f.data.edicoes or [])) %}{{ ficha(f) }}{% endif %}
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+layout: base.njk
+titulo: Edições
+permalink: /edicoes/
+---
+<section class="pagina">
+  <h1>Todas as edições</h1>
+
+  <ol class="lista-edicoes" reversed>
+    {% for ed in collections.edicoes | reverse %}
+      <li>
+        <a href="{{ ed.url }}">
+          <span class="num">Nº {{ ed.data.numero }}</span>
+          <span class="txt">
+            <strong>{{ ed.data.titulo }}</strong>
+            <em>{{ ed.data.data }} · por {{ ed.data.escritor }}</em>
+            {{ ed.data.chamada }}
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+  </ol>
+</section>
