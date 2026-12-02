@@ -1,6 +1,7 @@
 ---
 nome: Gabriela Loande
 cargo: Cuidadora real
+retrato: /img/figuras/gabriela-loande.jpg
 edicoes: [2]
 ---
 

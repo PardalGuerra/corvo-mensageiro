@@ -1,6 +1,7 @@
 ---
 nome: Brígida Lanz
 cargo: Inspetora da Guarda Civil, Ferrovelho
+retrato: /img/figuras/brigida-lanz.jpg
 edicoes: [1]
 ---
 

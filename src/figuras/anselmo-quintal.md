@@ -1,6 +1,7 @@
 ---
 nome: Anselmo Quintal
 cargo: Mestre relojoeiro da Coroa (falecido)
+retrato: /img/figuras/anselmo-quintal.jpg
 edicoes: [1]
 ---
 

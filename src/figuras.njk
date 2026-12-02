@@ -7,7 +7,7 @@ titulo: Figuras
 
 {% macro ficha(f) %}
   <article class="ficha" id="{{ f.fileSlug }}">
-    <div class="retrato" aria-hidden="true">{{ f.data.nome | iniciais }}</div>
+    <div class="retrato" aria-hidden="true">{% if f.data.retrato %}<img src="{{ f.data.retrato }}" alt="" loading="lazy">{% else %}{{ f.data.nome | iniciais }}{% endif %}</div>
     <div>
       <h3>{{ f.data.nome }}</h3>
       <p class="cargo">{{ f.data.cargo }}</p>
@@ -33,6 +33,13 @@ titulo: Figuras
   <div class="fichas">
     {% for f in collections.figuras %}
       {% if f.data.sempre and not (ultima.data.numero in (f.data.edicoes or [])) %}{{ ficha(f) }}{% endif %}
+    {% endfor %}
+  </div>
+
+  <h2 class="secao">Edições anteriores</h2>
+  <div class="fichas">
+    {% for f in collections.figuras %}
+      {% if not f.data.sempre and not (ultima.data.numero in (f.data.edicoes or [])) %}{{ ficha(f) }}{% endif %}
     {% endfor %}
   </div>
 </section>

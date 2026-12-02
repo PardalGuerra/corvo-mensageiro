@@ -1,6 +1,7 @@
 ---
 nome: Kaliel
 cargo: Capitão da Guarda Real (afastado)
+retrato: /img/figuras/kaliel.jpg
 edicoes: [2]
 ---
 

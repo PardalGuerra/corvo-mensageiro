@@ -1,6 +1,7 @@
 ---
 nome: Odília II
 cargo: Rainha de Zalia
+retrato: /img/figuras/odilia-ii.jpg
 sempre: true
 ---
 

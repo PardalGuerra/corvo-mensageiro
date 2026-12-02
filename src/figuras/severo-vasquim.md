@@ -1,6 +1,7 @@
 ---
 nome: Severo Vasquim
 cargo: Lorde-Chanceler
+retrato: /img/figuras/severo-vasquim.jpg
 sempre: true
 ---
 

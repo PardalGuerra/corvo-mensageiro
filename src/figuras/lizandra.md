@@ -1,6 +1,7 @@
 ---
 nome: Lizandra
 cargo: Princesa de Zalia
+retrato: /img/figuras/lizandra.jpg
 sempre: true
 edicoes: [1, 2]
 ---

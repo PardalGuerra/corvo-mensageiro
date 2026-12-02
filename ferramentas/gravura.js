@@ -4,7 +4,7 @@ import sharp from "sharp";
 
 const [entrada, saida, ...opcoes] = process.argv.slice(2);
 if (!entrada || !saida) {
-  console.log("uso: node ferramentas/gravura.js entrada saida [--silhueta] [--recorte=x0,y0,x1,y1] [--largura=1400]");
+  console.log("uso: node ferramentas/gravura.js entrada saida [--silhueta] [--recorte=x0,y0,x1,y1] [--largura=1400] [--papel=230]");
   process.exit(1);
 }
 
@@ -38,6 +38,7 @@ const contagem = new Array(256).fill(0);
 for (const v of data) contagem[v]++;
 let papel = 128;
 for (let i = 128; i < 256; i++) if (contagem[i] > contagem[papel]) papel = i;
+if (opcao("papel")) papel = Number(opcao("papel")); // gravura escura (maneira negra) engana a conta acima
 const claro = papel - 4;
 const escuro = 45;
 
