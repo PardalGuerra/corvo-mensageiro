@@ -33,4 +33,24 @@
       {{ texto | conto | safe }}
     </div>
   </section>
+
+  <section class="cartas" data-edicao="{{ ed.data.numero }}" data-url="{{ site.cartas.url }}" data-chave="{{ site.cartas.chave }}">
+    <p class="chapeu">Dos leitores</p>
+    <h2>Cartas ao Corvo</h2>
+    <div class="cartas-lista">
+      <p class="cartas-vazio">Nenhuma carta sobre esta edição ainda.</p>
+    </div>
+
+    <form class="carta-nova">
+      <label>Nome ou apelido
+        <input name="nome" maxlength="40" required>
+      </label>
+      <label>Carta
+        <textarea name="texto" rows="5" minlength="3" maxlength="1500" required></textarea>
+      </label>
+      <input class="pote" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button>Enviar carta</button>
+      <p class="carta-aviso" role="status"></p>
+    </form>
+  </section>
 </article>

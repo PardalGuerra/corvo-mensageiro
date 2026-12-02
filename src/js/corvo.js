@@ -78,3 +78,63 @@ if (tela && !calmo) {
   };
   requestAnimationFrame(desenha);
 }
+
+// cartas dos leitores (guardadas no supabase)
+const cartas = document.querySelector(".cartas");
+
+if (cartas) {
+  const { url, chave, edicao } = cartas.dataset;
+  const lista = cartas.querySelector(".cartas-lista");
+  const form = cartas.querySelector(".carta-nova");
+  const aviso = cartas.querySelector(".carta-aviso");
+  const cabecalho = { apikey: chave, "Content-Type": "application/json" };
+
+  const desenha = (c) => {
+    const el = document.createElement("article");
+    el.className = "carta";
+    const texto = document.createElement("p");
+    texto.textContent = c.texto;
+    const quem = document.createElement("p");
+    quem.className = "carta-quem";
+    const data = new Date(c.criada).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+    quem.textContent = `${c.nome}, ${data}`;
+    el.append(texto, quem);
+    lista.querySelector(".cartas-vazio")?.remove();
+    lista.append(el);
+  };
+
+  fetch(`${url}/rest/v1/cartas?select=nome,texto,criada&edicao=eq.${edicao}&order=criada.asc`, { headers: cabecalho })
+    .then((r) => (r.ok ? r.json() : []))
+    .then((todas) => todas.forEach(desenha))
+    .catch(() => {});
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const dados = new FormData(form);
+    // o campo "site" fica escondido; só robô preenche
+    if (dados.get("site")) return form.reset();
+
+    const botao = form.querySelector("button");
+    botao.disabled = true;
+    aviso.textContent = "Enviando...";
+
+    try {
+      const r = await fetch(`${url}/rest/v1/cartas?select=nome,texto,criada`, {
+        method: "POST",
+        headers: { ...cabecalho, Prefer: "return=representation" },
+        body: JSON.stringify({ edicao: Number(edicao), nome: dados.get("nome").trim(), texto: dados.get("texto").trim() }),
+      });
+      if (!r.ok) {
+        const erro = await r.json().catch(() => ({}));
+        throw new Error(erro.message?.includes("espere") ? "Espere um minuto antes de mandar outra carta." : "Não deu para enviar. Tente de novo.");
+      }
+      const [nova] = await r.json();
+      desenha(nova);
+      form.reset();
+      aviso.textContent = "Carta publicada.";
+    } catch (err) {
+      aviso.textContent = err instanceof TypeError ? "Sem conexão. Tente de novo." : err.message;
+    }
+    botao.disabled = false;
+  });
+}

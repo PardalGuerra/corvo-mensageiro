@@ -2,5 +2,9 @@
   "nome": "O Corvo Mensageiro",
   "cidade": "Brumal",
   "preco": "dois vinténs",
-  "descricao": "Jornal semanal do Reino de Zalia."
+  "descricao": "Jornal semanal do Reino de Zalia.",
+  "cartas": {
+    "url": "https://pdbkgscajvcnhyhqvxhp.supabase.co",
+    "chave": "sb_publishable_1wg5fkO-ePzrqb_OspJpdQ_fPzTF7N0"
+  }
 }
