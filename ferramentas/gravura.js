@@ -1,11 +1,4 @@
-// Pinta uma gravura antiga nas cores do jornal.
-//
-//   node ferramentas/gravura.js entrada.jpg src/img/edicoes/002.jpg
-//   node ferramentas/gravura.js entrada.jpg saida.webp --silhueta
-//
-// Normal: papel dourado e tinta preta (bom para cenas).
-// --silhueta: tinta dourada e papel transparente (bom para figuras recortadas).
-// Para recortar antes, use --recorte=x0,y0,x1,y1 em frações (ex.: 0,0,1,0.88 tira a legenda de baixo).
+// pinta gravura antiga nas cores do jornal (--silhueta: tinta dourada, fundo transparente)
 
 import sharp from "sharp";
 
